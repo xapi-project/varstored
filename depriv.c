@@ -115,6 +115,12 @@ drop_privileges(const char *opt_chroot, bool opt_depriv, gid_t opt_gid,
                 errno, strerror(errno));
             return false;
         }
+
+        if (chdir("/") < 0) {
+            ERR("Failed to chdir(\"/\") after chroot into %s: %d, %s\n",
+                opt_chroot, errno, strerror(errno));
+            return false;
+        }
     }
 
     if (opt_depriv) {
