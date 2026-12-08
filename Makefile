@@ -24,7 +24,7 @@ CFLAGS += $(EXTRA_CFLAGS)
 
 CFLAGS += $$(pkg-config --cflags libxml-2.0)
 
-CFLAGS += -g -O2 -std=gnu99 \
+CFLAGS += -g -O2 -std=gnu99 -fPIC \
           -Wall \
           -Wstrict-prototypes \
           -Wold-style-declaration \
@@ -50,7 +50,7 @@ CFLAGS   += -Wp,-MD,$(@D)/.$(@F).d -MT $(@D)/$(@F)
 SUBDIRS  = $(filter-out ./,$(dir $(OBJS) $(LIBS)))
 DEPS     = .*.d tools/.*.d
 
-LDFLAGS := -g 
+LDFLAGS := -g -pie 
 
 all: $(TARGET) tools
 
