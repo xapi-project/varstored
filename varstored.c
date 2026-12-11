@@ -605,7 +605,7 @@ main(int argc, char **argv)
     domain_str = NULL;
 
     for (;;) {
-        char    c;
+        int     c;
 
         c = getopt_long(argc, argv, "", varstored_option, &index);
         if (c == -1)
